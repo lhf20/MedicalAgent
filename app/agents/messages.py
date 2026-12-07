@@ -1,0 +1,10 @@
+"""User-facing clarification messages for context resolution."""
+
+CLARIFY_METRIC = "请说明你指的是哪个医学指标，例如 SUVmax 或病灶体积。"
+CLARIFY_LESION_CONTEXT = "请先提供该病灶所属的 study_id 和 location。"
+CLARIFY_STUDY = "请提供要查询的 PET-CT study_id。"
+CLARIFY_LESION_STUDY = "请提供要查询病灶的 study_id 和 location。"
+CLARIFY_FAILED_LESION = "上一轮 PET-CT 查询未成功，请明确提供要查询的 study_id、location 和必要的 lesion_id。"
+CLARIFY_FAILED_STUDY = "上一轮 PET-CT 查询未成功，请明确提供要查询的 study_id。"
+CLARIFY_FAILED_FACT = "上一轮 PET-CT 查询未成功，请明确提供要查询的 study_id 和 location。"
+CLARIFY_MULTIPLE_LESIONS = "该位置有多个病灶，请提供具体的 lesion_id 后再查询。"

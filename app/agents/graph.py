@@ -248,6 +248,10 @@ class MedicalImagingAgent:
         )
         updates: dict[str, Any] = {"conversation_history": history}
         tool_result = state["tool_result"]
+        if state["intent"] == "petct_query":
+            updates["last_petct_query_failed"] = not (
+                tool_result and tool_result.get("found") is True
+            )
         if tool_result and tool_result.get("found") is True:
             updates["last_petct_result"] = tool_result
             updates["last_study_id"] = tool_result.get("study_id")
@@ -274,6 +278,7 @@ class MedicalImagingAgent:
             "last_lesion_id": None,
             "last_location": None,
             "last_medical_metric": None,
+            "last_petct_query_failed": False,
         }
 
     def invoke(self, query: str) -> AgentState:

@@ -29,5 +29,6 @@ class AgentState(TypedDict):
     last_lesion_id: str | None
     last_location: str | None
     last_medical_metric: str | None
+    last_petct_query_failed: bool
     clarification_needed: bool
     clarification_message: str

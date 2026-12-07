@@ -1,12 +1,13 @@
 .vscode
-data/
 docs/
-tests/
 scripts/
 .env
-*/__pycache__/
+**/__pycache__/
 */*/__pycache__/
-requirements.txt
+*.pyc
+data/processed
+data/raw
+
 
 
 

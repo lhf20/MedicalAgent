@@ -1,0 +1,38 @@
+{
+  "studies": [
+    {
+      "study_id": "PETCT-DEMO-001",
+      "lesions": [
+        {
+          "lesion_id": "LESION-001",
+          "location": "右肺上叶",
+          "suv_max": 8.7,
+          "volume_cm3": 4.2
+        },
+        {
+          "lesion_id": "LESION-002",
+          "location": "纵隔淋巴结",
+          "suv_max": 5.1,
+          "volume_cm3": 1.6
+        }
+      ]
+    },
+    {
+      "study_id": "PETCT-DEMO-002",
+      "lesions": [
+        {
+          "lesion_id": "LESION-003",
+          "location": "肝右叶",
+          "suv_max": 6.4,
+          "volume_cm3": 2.8
+        },
+        {
+          "lesion_id": "LESION-004",
+          "location": "肝右叶",
+          "suv_max": 3.2,
+          "volume_cm3": 0.9
+        }
+      ]
+    }
+  ]
+}

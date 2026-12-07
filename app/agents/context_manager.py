@@ -3,6 +3,27 @@
 from dataclasses import dataclass
 from typing import Any
 
+from app.agents.constants import (
+    EXPLICIT_STUDY_PREFIX,
+    FACT_METRIC_KEYWORDS,
+    FACT_QUESTION_WORDS,
+    LESION_REFERENCES,
+    LESION_SUFFIX,
+    METRIC_REFERENCES,
+    METRIC_SUFFIX,
+    STUDY_REFERENCES,
+)
+from app.agents.messages import (
+    CLARIFY_FAILED_FACT,
+    CLARIFY_FAILED_LESION,
+    CLARIFY_FAILED_STUDY,
+    CLARIFY_LESION_CONTEXT,
+    CLARIFY_LESION_STUDY,
+    CLARIFY_METRIC,
+    CLARIFY_MULTIPLE_LESIONS,
+    CLARIFY_STUDY,
+)
+
 
 MAX_HISTORY_TURNS = 6
 
@@ -27,50 +48,47 @@ def resolve_query(query: str, state: dict[str, Any]) -> ContextResolution:
     last_lesion_id = state.get("last_lesion_id")
     last_location = state.get("last_location")
     last_metric = state.get("last_medical_metric")
+    last_petct_query_failed = state.get("last_petct_query_failed", False)
 
-    metric_references = ("这个指标", "该指标", "刚才的指标", "上述指标")
-    if any(reference in resolved for reference in metric_references):
+    if any(reference in resolved for reference in METRIC_REFERENCES):
         if not last_metric:
-            return ContextResolution(
-                query=resolved,
-                clarification="请说明你指的是哪个医学指标，例如 SUVmax 或病灶体积。",
-            )
-        for reference in metric_references:
-            resolved = resolved.replace(reference, f"{last_metric} 指标")
+            return ContextResolution(query=resolved, clarification=CLARIFY_METRIC)
+        for reference in METRIC_REFERENCES:
+            resolved = resolved.replace(reference, f"{last_metric} {METRIC_SUFFIX}")
 
-    lesion_references = ("这个病灶", "该病灶", "刚才的病灶", "上述病灶")
-    if any(reference in resolved for reference in lesion_references):
+    if any(reference in resolved for reference in LESION_REFERENCES):
+        if last_petct_query_failed:
+            return ContextResolution(query=resolved, clarification=CLARIFY_FAILED_LESION)
         if not last_study_id or not last_location:
-            return ContextResolution(
-                query=resolved,
-                clarification="请先提供该病灶所属的 study_id 和 location。",
-            )
+            return ContextResolution(query=resolved, clarification=CLARIFY_LESION_CONTEXT)
+        last_result = state.get("last_petct_result") or {}
+        if last_result.get("result_count", 0) > 1 and not last_lesion_id:
+            return ContextResolution(query=resolved, clarification=CLARIFY_MULTIPLE_LESIONS)
         lesion_context = " ".join(
-            part for part in (last_study_id, last_location, last_lesion_id, "病灶") if part
+            part for part in (last_study_id, last_location, last_lesion_id, LESION_SUFFIX) if part
         )
-        for reference in lesion_references:
+        for reference in LESION_REFERENCES:
             resolved = resolved.replace(reference, lesion_context)
 
-    study_references = ("刚才那个检查", "上一个检查", "这个检查", "该检查")
-    if any(reference in resolved for reference in study_references):
+    if any(reference in resolved for reference in STUDY_REFERENCES):
+        if last_petct_query_failed:
+            return ContextResolution(query=resolved, clarification=CLARIFY_FAILED_STUDY)
         if not last_study_id:
-            return ContextResolution(query=resolved, clarification="请提供要查询的 PET-CT study_id。")
+            return ContextResolution(query=resolved, clarification=CLARIFY_STUDY)
         study_context = " ".join(part for part in (last_study_id, last_location) if part)
-        for reference in study_references:
+        for reference in STUDY_REFERENCES:
             resolved = resolved.replace(reference, study_context)
 
     # A terse factual follow-up such as “SUVmax 是多少？” inherits the last lesion.
     asks_for_previous_fact = (
-        any(metric in resolved.lower() for metric in ("suvmax", "suv", "volume"))
-        or "体积" in resolved
-    ) and any(word in resolved for word in ("多少", "数值", "结果"))
-    has_explicit_study = "petct-demo-" in resolved.lower()
+        any(metric in resolved.lower() for metric in FACT_METRIC_KEYWORDS)
+    ) and any(word in resolved for word in FACT_QUESTION_WORDS)
+    has_explicit_study = EXPLICIT_STUDY_PREFIX in resolved.lower()
     if asks_for_previous_fact and not has_explicit_study:
+        if last_petct_query_failed:
+            return ContextResolution(query=resolved, clarification=CLARIFY_FAILED_FACT)
         if not last_study_id or not last_location:
-            return ContextResolution(
-                query=resolved,
-                clarification="请提供要查询病灶的 study_id 和 location。",
-            )
+            return ContextResolution(query=resolved, clarification=CLARIFY_LESION_STUDY)
         prefix = " ".join(part for part in (last_study_id, last_location, last_lesion_id) if part)
         resolved = f"{prefix} {resolved}"
 

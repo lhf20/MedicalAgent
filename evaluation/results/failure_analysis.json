@@ -1,0 +1,15 @@
+{
+  "dataset": "medical-imaging-agent-baseline-v1",
+  "generated_at": "2026-12-07T16:20:04.599067+00:00",
+  "failure_count": 0,
+  "failures": [],
+  "categories": {
+    "intent_failure": [],
+    "rag_failure": [],
+    "tool_call_failure": [],
+    "argument_failure": [],
+    "answer_failure": [],
+    "abstention_failure": [],
+    "hallucination_failure": []
+  }
+}

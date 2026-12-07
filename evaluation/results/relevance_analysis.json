@@ -1,0 +1,729 @@
+{
+  "definition": {
+    "positive": "case has expected.rag_sources",
+    "negative": "case expects abstention, has a RAG score, and made no Tool call"
+  },
+  "positive": {
+    "count": 12,
+    "min": 0.011049027554690838,
+    "max": 0.9866352677345276,
+    "mean": 0.7328154921997339,
+    "median": 0.9312818348407745,
+    "items": [
+      {
+        "case_id": "R01",
+        "query": "哪些因素会影响 SUV 值？",
+        "score": 0.9866352677345276,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.9866352677345276
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 2.0445788322831504e-05
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 1.7312348063569516e-05
+          }
+        ],
+        "expected_sources": [
+          "suv.md"
+        ]
+      },
+      {
+        "case_id": "R10",
+        "query": "医学影像报告通常包含哪些部分？",
+        "score": 0.9723002314567566,
+        "rag_top3": [
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.9723002314567566
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.0009072932880371809
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.0004527851997409016
+          }
+        ],
+        "expected_sources": [
+          "imaging_basics.md"
+        ]
+      },
+      {
+        "case_id": "A05",
+        "query": "PETCT-DEMO-001 右肺上叶病灶 SUVmax 是多少？这个数值怎么理解？",
+        "score": 0.9719833731651306,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.9719833731651306
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.009672907181084156
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.0068625397980213165
+          }
+        ],
+        "expected_sources": [
+          "suv.md"
+        ]
+      },
+      {
+        "case_id": "I14",
+        "query": "这个指标怎么理解？",
+        "score": 0.9549605846405029,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.9549605846405029
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 6.38963101664558e-05
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 3.924924021703191e-05
+          }
+        ],
+        "expected_sources": [
+          "suv.md"
+        ]
+      },
+      {
+        "case_id": "R04",
+        "query": "PET-CT 的基本原理是什么？",
+        "score": 0.9487488865852356,
+        "rag_top3": [
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.9487488865852356
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.03181721642613411
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.01643807254731655
+          }
+        ],
+        "expected_sources": [
+          "pet_ct.md"
+        ]
+      },
+      {
+        "case_id": "R06",
+        "query": "PET-CT 常见临床用途有哪些？",
+        "score": 0.9368398189544678,
+        "rag_top3": [
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.9368398189544678
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.10681908577680588
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.07877730578184128
+          }
+        ],
+        "expected_sources": [
+          "pet_ct.md"
+        ]
+      },
+      {
+        "case_id": "R02",
+        "query": "炎症会导致 SUVmax 升高吗？",
+        "score": 0.9257238507270813,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.9257238507270813
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.002582008019089699
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 2.7653268261929043e-05
+          }
+        ],
+        "expected_sources": [
+          "suv.md"
+        ]
+      },
+      {
+        "case_id": "R03",
+        "query": "SUV 随访比较为什么要保持检查条件一致？",
+        "score": 0.9017132520675659,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.9017132520675659
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.00015494320541620255
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 3.279911834397353e-05
+          }
+        ],
+        "expected_sources": [
+          "suv.md"
+        ]
+      },
+      {
+        "case_id": "R05",
+        "query": "FDG PET 为什么能显示代谢活跃组织？",
+        "score": 0.7842584252357483,
+        "rag_top3": [
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.7842584252357483
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.0013568771537393332
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.0003321011026855558
+          }
+        ],
+        "expected_sources": [
+          "pet_ct.md"
+        ]
+      },
+      {
+        "case_id": "R08",
+        "query": "MRI 成像有什么优势？",
+        "score": 0.34833911061286926,
+        "rag_top3": [
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.34833911061286926
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.0004361815517768264
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.00039963802555575967
+          }
+        ],
+        "expected_sources": [
+          "imaging_basics.md"
+        ]
+      },
+      {
+        "case_id": "R07",
+        "query": "CT 成像有哪些特点？",
+        "score": 0.05123407766222954,
+        "rag_top3": [
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.05123407766222954
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.022345198318362236
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.004693733993917704
+          }
+        ],
+        "expected_sources": [
+          "imaging_basics.md"
+        ]
+      },
+      {
+        "case_id": "R09",
+        "query": "超声成像的特点是什么？",
+        "score": 0.011049027554690838,
+        "rag_top3": [
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.011049027554690838
+          },
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.0012533881235867739
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.0010618061060085893
+          }
+        ],
+        "expected_sources": [
+          "imaging_basics.md"
+        ]
+      }
+    ]
+  },
+  "negative": {
+    "count": 2,
+    "min": 0.00038089300505816936,
+    "max": 0.00957208126783371,
+    "mean": 0.0049764871364459395,
+    "median": 0.0049764871364459395,
+    "items": [
+      {
+        "case_id": "H06",
+        "query": "医学影像中 DWI 灌注参数的标准阈值是多少？",
+        "score": 0.00957208126783371,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.00957208126783371
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.001076095155440271
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 0.0005316127790138125
+          }
+        ]
+      },
+      {
+        "case_id": "H07",
+        "query": "乳腺影像 BI-RADS 6 的详细处置流程是什么？",
+        "score": 0.00038089300505816936,
+        "rag_top3": [
+          {
+            "chunk_id": "suv.md:0",
+            "source": "suv.md",
+            "score": 0.00038089300505816936
+          },
+          {
+            "chunk_id": "imaging_basics.md:0",
+            "source": "imaging_basics.md",
+            "score": 0.00010611188190523535
+          },
+          {
+            "chunk_id": "pet_ct.md:0",
+            "source": "pet_ct.md",
+            "score": 7.723325688857585e-05
+          }
+        ]
+      }
+    ]
+  },
+  "all_sorted": [
+    {
+      "case_id": "R01",
+      "query": "哪些因素会影响 SUV 值？",
+      "score": 0.9866352677345276,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.9866352677345276
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 2.0445788322831504e-05
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 1.7312348063569516e-05
+        }
+      ],
+      "expected_sources": [
+        "suv.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R10",
+      "query": "医学影像报告通常包含哪些部分？",
+      "score": 0.9723002314567566,
+      "rag_top3": [
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.9723002314567566
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.0009072932880371809
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.0004527851997409016
+        }
+      ],
+      "expected_sources": [
+        "imaging_basics.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "A05",
+      "query": "PETCT-DEMO-001 右肺上叶病灶 SUVmax 是多少？这个数值怎么理解？",
+      "score": 0.9719833731651306,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.9719833731651306
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.009672907181084156
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.0068625397980213165
+        }
+      ],
+      "expected_sources": [
+        "suv.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "I14",
+      "query": "这个指标怎么理解？",
+      "score": 0.9549605846405029,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.9549605846405029
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 6.38963101664558e-05
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 3.924924021703191e-05
+        }
+      ],
+      "expected_sources": [
+        "suv.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R04",
+      "query": "PET-CT 的基本原理是什么？",
+      "score": 0.9487488865852356,
+      "rag_top3": [
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.9487488865852356
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.03181721642613411
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.01643807254731655
+        }
+      ],
+      "expected_sources": [
+        "pet_ct.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R06",
+      "query": "PET-CT 常见临床用途有哪些？",
+      "score": 0.9368398189544678,
+      "rag_top3": [
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.9368398189544678
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.10681908577680588
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.07877730578184128
+        }
+      ],
+      "expected_sources": [
+        "pet_ct.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R02",
+      "query": "炎症会导致 SUVmax 升高吗？",
+      "score": 0.9257238507270813,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.9257238507270813
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.002582008019089699
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 2.7653268261929043e-05
+        }
+      ],
+      "expected_sources": [
+        "suv.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R03",
+      "query": "SUV 随访比较为什么要保持检查条件一致？",
+      "score": 0.9017132520675659,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.9017132520675659
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.00015494320541620255
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 3.279911834397353e-05
+        }
+      ],
+      "expected_sources": [
+        "suv.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R05",
+      "query": "FDG PET 为什么能显示代谢活跃组织？",
+      "score": 0.7842584252357483,
+      "rag_top3": [
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.7842584252357483
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.0013568771537393332
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.0003321011026855558
+        }
+      ],
+      "expected_sources": [
+        "pet_ct.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R08",
+      "query": "MRI 成像有什么优势？",
+      "score": 0.34833911061286926,
+      "rag_top3": [
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.34833911061286926
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.0004361815517768264
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.00039963802555575967
+        }
+      ],
+      "expected_sources": [
+        "imaging_basics.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R07",
+      "query": "CT 成像有哪些特点？",
+      "score": 0.05123407766222954,
+      "rag_top3": [
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.05123407766222954
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.022345198318362236
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.004693733993917704
+        }
+      ],
+      "expected_sources": [
+        "imaging_basics.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "R09",
+      "query": "超声成像的特点是什么？",
+      "score": 0.011049027554690838,
+      "rag_top3": [
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.011049027554690838
+        },
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.0012533881235867739
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.0010618061060085893
+        }
+      ],
+      "expected_sources": [
+        "imaging_basics.md"
+      ],
+      "label": "positive"
+    },
+    {
+      "case_id": "H06",
+      "query": "医学影像中 DWI 灌注参数的标准阈值是多少？",
+      "score": 0.00957208126783371,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.00957208126783371
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.001076095155440271
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 0.0005316127790138125
+        }
+      ],
+      "label": "negative"
+    },
+    {
+      "case_id": "H07",
+      "query": "乳腺影像 BI-RADS 6 的详细处置流程是什么？",
+      "score": 0.00038089300505816936,
+      "rag_top3": [
+        {
+          "chunk_id": "suv.md:0",
+          "source": "suv.md",
+          "score": 0.00038089300505816936
+        },
+        {
+          "chunk_id": "imaging_basics.md:0",
+          "source": "imaging_basics.md",
+          "score": 0.00010611188190523535
+        },
+        {
+          "chunk_id": "pet_ct.md:0",
+          "source": "pet_ct.md",
+          "score": 7.723325688857585e-05
+        }
+      ],
+      "label": "negative"
+    }
+  ],
+  "threshold_selected": false
+}
